@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tenses Concepts</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Slab:wght@300;600&family=Poppins:wght@500;700&display=swap');
+
+        /* 9:16 Scalable Mobile Screen Wrapper */
+        html, body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000; /* letterbox background */
+        }
+
+        .app-screen {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            width: 100%;
+            max-height: 100vh;
+            margin: 0 auto;
+            background: #f0f4f8;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) 
+                     env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .app-screen > .container {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(to bottom, #f0f4f8, #e0e8f0);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 15px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.4rem, 2vw + 1rem, 2.2rem);
+            color: #1e3c72;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-family: 'Roboto Slab', sans-serif;
+            font-size: clamp(1.2rem, 1.5vw + 0.8rem, 1.7rem);
+            color: #2a5298;
+            margin: 20px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #00d2ff;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1rem, 1vw + 0.7rem, 1.3rem);
+            color: #1e3c72;
+            margin: 15px 0 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p, li {
+            font-size: clamp(0.85rem, 1vw + 0.5rem, 1rem);
+            margin: 8px 0;
+            color: #1a1a1a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+            font-size: clamp(0.8rem, 0.8vw + 0.5rem, 0.95rem);
+            color: #1a1a1a;
+        }
+
+        th {
+            background: #1e3c72;
+            color: #f0f4f8;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background: #f5f7fa;
+        }
+
+        .law-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #2a5298;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 5px;
+            right: 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            color: rgba(255, 255, 255, 0.2);
+            z-index: 10;
+            pointer-events: none;
+            font-weight: 400;
+        }
+
+        footer {
+            padding: 10px;
+            background: #1e3c72;
+            color: #f0f4f8;
+            text-align: center;
+            font-size: 0.8em;
+            width: 100%;
+        }
+
+        footer a {
+            color: #00d2ff;
+            text-decoration: none;
+            margin: 0 10px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        footer a img {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+        }
+
+        footer a:hover {
+            color: #b3e5fc;
+        }
+
+        img, video {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media print {
+            body {
+                width: 210mm; /* A4 width */
+                height: auto;
+                margin: 0;
+                padding: 0;
+            }
+            .container {
+                padding: 20mm;
+                max-width: 210mm;
+                box-sizing: border-box;
+            }
+            h1 { font-size: 24pt; margin: 20mm 0; }
+            h2 { font-size: 18pt; margin: 15mm 0 5mm; }
+            h3 { font-size: 14pt; margin: 10mm 0 5mm; }
+            p, li { font-size: 10pt; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            .law-box { border-left-width: 6mm; padding: 8mm; }
+            .watermark { display: none; }
+            footer { position: relative; padding: 5mm; margin-top: 10mm; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-screen">
+        <div class="watermark">Ritesh_Das_Notes</div>
+        <div class="container">
+<h1>Tenses Concepts</h1>
+
+        <h2>1. Present Tense</h2>
+        <h3>1.1 Simple Present</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense is for things you do every day, like habits, or facts that are always true. It’s simple and easy to use.
+            <ul>
+                <li>Use the verb as it is (add -s or -es for he, she, it).</li>
+                <li>Words like "always" or "often" help.</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I go to school daily.</li>
+                <li>She reads books every evening.</li>
+                <li>The sun shines brightly.</li>
+                <li>He plays cricket on Sundays.</li>
+                <li>We eat dinner together.</li>
+                <li>The dog barks at strangers.</li>
+                <li>You study hard for exams.</li>
+                <li>They visit the park often.</li>
+                <li>It rains in the monsoon.</li>
+                <li>I like to draw pictures.</li>
+            </ol>
+        </p></div>
+
+        <h3>1.2 Present Continuous</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense is for things happening right now or for a short time. It shows action in progress.
+            <ul>
+                <li>Use am, is, or are + verb with -ing.</li>
+                <li>Add "now" to make it clear.</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I am playing with my friends.</li>
+                <li>She is cooking in the kitchen.</li>
+                <li>They are running in the field.</li>
+                <li>He is watching TV now.</li>
+                <li>We are learning English.</li>
+                <li>The cat is sleeping on the mat.</li>
+                <li>You are writing a letter.</li>
+                <li>They are singing a song.</li>
+                <li>It is raining outside.</li>
+                <li>I am reading a story.</li>
+            </ol>
+        </p></div>
+
+        <h3>1.3 Present Perfect</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense is for things you finished recently or that still matter now. It connects past to present.
+            <ul>
+                <li>Use have or has + past form of the verb.</li>
+                <li>Words like "just" or "yet" are common.</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I have just finished my homework.</li>
+                <li>She has gone to the market.</li>
+                <li>They have won the game.</li>
+                <li>He has eaten his lunch.</li>
+                <li>We have seen that movie.</li>
+                <li>The teacher has explained the lesson.</li>
+                <li>You have done a good job.</li>
+                <li>They have started a new project.</li>
+                <li>It has stopped raining.</li>
+                <li>I have met my friend.</li>
+            </ol>
+        </p></div>
+
+        <h3>1.4 Present Perfect Continuous</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense shows actions that started before and are still happening or just stopped. It tells how long.
+            <ul>
+                <li>Use have/has + been + verb with -ing.</li>
+                <li>Use "for" or "since" for time.</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I have been studying for two hours.</li>
+                <li>She has been working all day.</li>
+                <li>They have been playing since morning.</li>
+                <li>He has been reading a book.</li>
+                <li>We have been waiting for you.</li>
+                <li>The kids have been laughing loudly.</li>
+                <li>You have been helping me.</li>
+                <li>They have been traveling all week.</li>
+                <li>It has been raining since noon.</li>
+                <li>I have been writing a letter.</li>
+            </ol>
+        </p></div>
+
+        <h2>Summary Table 1</h2>
+        <table>
+            <tr><th>Tense</th><th>Definition</th><th>Key Feature</th></tr>
+            <tr><td>Simple Present</td><td>Daily habits or facts</td><td>Verb + -s/es for he/she/it</td></tr>
+            <tr><td>Present Continuous</td><td>Happening now</td><td>am/is/are + Verb-ing</td></tr>
+            <tr><td>Present Perfect</td><td>Finished but matters now</td><td>have/has + past verb</td></tr>
+            <tr><td>Present Perfect Continuous</td><td>Ongoing with time</td><td>have/has + been + Verb-ing</td></tr>
+        </table>
+
+        <h2>2. Past Tense</h2>
+        <h3>2.1 Simple Past</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense is for things that happened and ended in the past. It’s about finished actions.
+            <ul>
+                <li>Use the past form of the verb (add -ed or use irregular forms).</li>
+                <li>Add "yesterday" or "last week."</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I walked to the park yesterday.</li>
+                <li>She danced at the party.</li>
+                <li>They played football last Sunday.</li>
+                <li>He wrote a letter.</li>
+                <li>We visited our grandparents.</li>
+                <li>The dog ran after the cat.</li>
+                <li>You studied for the test.</li>
+                <li>They traveled to Delhi.</li>
+                <li>It rained all night.</li>
+                <li>I ate my lunch.</li>
+            </ol>
+        </p></div>
+
+        <h3>2.2 Past Continuous</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense shows actions that were happening at a certain time in the past. It feels like it was ongoing.
+            <ul>
+                <li>Use was or were + verb with -ing.</li>
+                <li>Use "while" or "when" with it.</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I was reading a book yesterday.</li>
+                <li>She was cooking when I arrived.</li>
+                <li>They were playing outside.</li>
+                <li>He was working late.</li>
+                <li>We were watching a movie.</li>
+                <li>The cat was sleeping all day.</li>
+                <li>You were talking on the phone.</li>
+                <li>They were running in the park.</li>
+                <li>It was raining heavily.</li>
+                <li>I was waiting for the bus.</li>
+            </ol>
+        </p></div>
+
+        <h3>2.3 Past Perfect</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense is for an action that happened before another action in the past. It sets the order.
+            <ul>
+                <li>Use had + past form of the verb.</li>
+                <li>Add "before" or "after."</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I had eaten before you came.</li>
+                <li>She had left by 5 PM.</li>
+                <li>They had finished the work.</li>
+                <li>He had studied before the exam.</li>
+                <li>We had seen the show earlier.</li>
+                <li>The teacher had explained it.</li>
+                <li>You had missed the bus.</li>
+                <li>They had traveled far.</li>
+                <li>It had stopped raining.</li>
+                <li>I had written the essay.</li>
+            </ol>
+        </p></div>
+
+        <h3>2.4 Past Perfect Continuous</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense shows an action that was happening for some time before another past action. It tells how long.
+            <ul>
+                <li>Use had + been + verb with -ing.</li>
+                <li>Use "for" or "since."</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I had been studying for hours.</li>
+                <li>She had been working all night.</li>
+                <li>They had been playing all day.</li>
+                <li>He had been teaching for years.</li>
+                <li>We had been waiting long.</li>
+                <li>The kids had been laughing.</li>
+                <li>You had been helping me.</li>
+                <li>They had been traveling.</li>
+                <li>It had been raining all morning.</li>
+                <li>I had been writing a story.</li>
+            </ol>
+        </p></div>
+
+        <h2>Summary Table 2</h2>
+        <table>
+            <tr><th>Tense</th><th>Definition</th><th>Key Feature</th></tr>
+            <tr><td>Simple Past</td><td>Finished past actions</td><td>Verb + -ed or irregular</td></tr>
+            <tr><td>Past Continuous</td><td>Happening in past</td><td>was/were + Verb-ing</td></tr>
+            <tr><td>Past Perfect</td><td>Before another past</td><td>had + past verb</td></tr>
+            <tr><td>Past Perfect Continuous</td><td>Ongoing before past</td><td>had + been + Verb-ing</td></tr>
+        </table>
+
+        <h2>3. Future Tense</h2>
+        <h3>3.1 Simple Future</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense is for things that will happen later. It’s about plans or guesses.
+            <ul>
+                <li>Use will + verb.</li>
+                <li>Add "tomorrow" or "next week."</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I will go to the market tomorrow.</li>
+                <li>She will call you later.</li>
+                <li>They will play tomorrow.</li>
+                <li>He will finish his work.</li>
+                <li>We will meet after school.</li>
+                <li>The dog will bark at night.</li>
+                <li>You will pass the exam.</li>
+                <li>They will travel soon.</li>
+                <li>It will rain this afternoon.</li>
+                <li>I will eat dinner later.</li>
+            </ol>
+        </p></div>
+
+        <h3>3.2 Future Continuous</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense shows actions that will be happening at a future time. It’s like a picture of the future.
+            <ul>
+                <li>Use will + be + verb with -ing.</li>
+                <li>Use "at that time" or "tomorrow."</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I will be studying at 7 PM.</li>
+                <li>She will be cooking tomorrow.</li>
+                <li>They will be playing later.</li>
+                <li>He will be working tonight.</li>
+                <li>We will be watching a movie.</li>
+                <li>The cat will be sleeping.</li>
+                <li>You will be talking to friends.</li>
+                <li>They will be traveling tomorrow.</li>
+                <li>It will be raining soon.</li>
+                <li>I will be waiting for you.</li>
+            </ol>
+        </p></div>
+
+        <h3>3.3 Future Perfect</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense is for actions that will finish before a future time. It looks ahead to completion.
+            <ul>
+                <li>Use will + have + past form of verb.</li>
+                <li>Add "by" or "before."</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I will have finished by tomorrow.</li>
+                <li>She will have left by evening.</li>
+                <li>They will have eaten by then.</li>
+                <li>He will have studied by night.</li>
+                <li>We will have seen the show.</li>
+                <li>The teacher will have taught.</li>
+                <li>You will have done it.</li>
+                <li>They will have traveled.</li>
+                <li>It will have stopped raining.</li>
+                <li>I will have written the letter.</li>
+            </ol>
+        </p></div>
+
+        <h3>3.4 Future Perfect Continuous</h3>
+        <div class="law-box"><p><strong>Explanation:</strong> This tense shows actions that will be ongoing until a future time. It tells how long it will last.
+            <ul>
+                <li>Use will + have + been + verb with -ing.</li>
+                <li>Use "for" or "by" with time.</li>
+            </ul>
+        </p></div>
+        <div class="law-box"><p><strong>Examples:</strong>
+            <ol>
+                <li>I will have been studying for three hours.</li>
+                <li>She will have been working all day.</li>
+                <li>They will have been playing all morning.</li>
+                <li>He will have been teaching for years.</li>
+                <li>We will have been waiting long.</li>
+                <li>The team will have been practicing.</li>
+                <li>You will have been helping me.</li>
+                <li>They will have been traveling.</li>
+                <li>It will have been raining all day.</li>
+                <li>I will have been writing a book.</li>
+            </ol>
+        </p></div>
+
+        <h2>Summary Table 3</h2>
+        <table>
+            <tr><th>Tense</th><th>Definition</th><th>Key Feature</th></tr>
+            <tr><td>Simple Future</td><td>Things to happen later</td><td>will + Verb</td></tr>
+            <tr><td>Future Continuous</td><td>Happening in future</td><td>will + be + Verb-ing</td></tr>
+            <tr><td>Future Perfect</td><td>Finished by future time</td><td>will + have + past verb</td></tr>
+            <tr><td>Future Perfect Continuous</td><td>Ongoing until future</td><td>will + have + been + Verb-ing</td></tr>
+        </table>
+
+        <h2>Modern Summary Table of Tricks</h2>
+        <table>
+            <tr><th>Tense</th><th>Trick to Identify</th><th>Trick to Use</th></tr>
+            <tr><td>Simple Present</td><td>Look for daily habits or facts</td><td>Add -s/es for he/she/it, use base verb</td></tr>
+            <tr><td>Present Continuous</td><td>Check if happening now</td><td>Use am/is/are + Verb-ing</td></tr>
+            <tr><td>Present Perfect</td><td>Look for recent or linked actions</td><td>Use have/has + past verb</td></tr>
+            <tr><td>Present Perfect Continuous</td><td>Find ongoing with time</td><td>Use have/has + been + Verb-ing</td></tr>
+            <tr><td>Simple Past</td><td>Spot finished past actions</td><td>Use -ed or irregular past verb</td></tr>
+            <tr><td>Past Continuous</td><td>Look for ongoing past</td><td>Use was/were + Verb-ing</td></tr>
+            <tr><td>Past Perfect</td><td>Check before another past</td><td>Use had + past verb</td></tr>
+            <tr><td>Past Perfect Continuous</td><td>Find ongoing before past</td><td>Use had + been + Verb-ing</td></tr>
+            <tr><td>Simple Future</td><td>Look for future plans</td><td>Use will + Verb</td></tr>
+            <tr><td>Future Continuous</td><td>Check ongoing future</td><td>Use will + be + Verb-ing</td></tr>
+            <tr><td>Future Perfect</td><td>Spot completion by future</td><td>Use will + have + past verb</td></tr>
+            <tr><td>Future Perfect Continuous</td><td>Find ongoing until future</td><td>Use will + have + been + Verb-ing</td></tr>
+        </table>
+
+        <h2>Practice Questions with Solutions</h2>
+        <div class="law-box"><p><strong>Questions and Solutions:</strong>
+            <ol>
+                <li><strong>Question:</strong> I ___ (go) to school every day. <br><strong>Solution:</strong> I go to school every day. (Simple Present)</li>
+                <li><strong>Question:</strong> She ___ (read) a book now. <br><strong>Solution:</strong> She is reading a book now. (Present Continuous)</li>
+                <li><strong>Question:</strong> They ___ (finish) their work. <br><strong>Solution:</strong> They have finished their work. (Present Perfect)</li>
+                <li><strong>Question:</strong> He ___ (study) for two hours. <br><strong>Solution:</strong> He has been studying for two hours. (Present Perfect Continuous)</li>
+                <li><strong>Question:</strong> I ___ (walk) yesterday. <br><strong>Solution:</strong> I walked yesterday. (Simple Past)</li>
+                <li><strong>Question:</strong> She ___ (cook) when I called. <br><strong>Solution:</strong> She was cooking when I called. (Past Continuous)</li>
+                <li><strong>Question:</strong> They ___ (eat) before the movie. <br><strong>Solution:</strong> They had eaten before the movie. (Past Perfect)</li>
+                <li><strong>Question:</strong> He ___ (work) all day before resting. <br><strong>Solution:</strong> He had been working all day before resting. (Past Perfect Continuous)</li>
+                <li><strong>Question:</strong> I ___ (go) tomorrow. <br><strong>Solution:</strong> I will go tomorrow. (Simple Future)</li>
+                <li><strong>Question:</strong> She ___ (read) at 5 PM. <br><strong>Solution:</strong> She will be reading at 5 PM. (Future Continuous)</li>
+                <li><strong>Question:</strong> They ___ (finish) by evening. <br><strong>Solution:</strong> They will have finished by evening. (Future Perfect)</li>
+                <li><strong>Question:</strong> He ___ (study) for hours by then. <br><strong>Solution:</strong> He will have been studying for hours by then. (Future Perfect Continuous)</li>
+                <li><strong>Question:</strong> We ___ (play) every weekend. <br><strong>Solution:</strong> We play every weekend. (Simple Present)</li>
+                <li><strong>Question:</strong> He ___ (run) in the park now. <br><strong>Solution:</strong> He is running in the park now. (Present Continuous)</li>
+                <li><strong>Question:</strong> I ___ (see) that film. <br><strong>Solution:</strong> I have seen that film. (Present Perfect)</li>
+                <li><strong>Question:</strong> She ___ (wait) since morning. <br><strong>Solution:</strong> She has been waiting since morning. (Present Perfect Continuous)</li>
+                <li><strong>Question:</strong> They ___ (dance) last night. <br><strong>Solution:</strong> They danced last night. (Simple Past)</li>
+                <li><strong>Question:</strong> I ___ (sleep) when you came. <br><strong>Solution:</strong> I was sleeping when you came. (Past Continuous)</li>
+                <li><strong>Question:</strong> He ___ (leave) before I arrived. <br><strong>Solution:</strong> He had left before I arrived. (Past Perfect)</li>
+                <li><strong>Question:</strong> We ___ (work) for hours before lunch. <br><strong>Solution:</strong> We had been working for hours before lunch. (Past Perfect Continuous)</li>
+                <li><strong>Question:</strong> I ___ (call) you tomorrow. <br><strong>Solution:</strong> I will call you tomorrow. (Simple Future)</li>
+                <li><strong>Question:</strong> They ___ (travel) next week. <br><strong>Solution:</strong> They will be traveling next week. (Future Continuous)</li>
+                <li><strong>Question:</strong> She ___ (complete) by noon. <br><strong>Solution:</strong> She will have completed by noon. (Future Perfect)</li>
+                <li><strong>Question:</strong> He ___ (run) for two hours by 6 PM. <br><strong>Solution:</strong> He will have been running for two hours by 6 PM. (Future Perfect Continuous)</li>
+                <li><strong>Question:</strong> The bird ___ (sing) every morning. <br><strong>Solution:</strong> The bird sings every morning. (Simple Present)</li>
+                <li><strong>Question:</strong> We ___ (paint) the house now. <br><strong>Solution:</strong> We are painting the house now. (Present Continuous)</li>
+                <li><strong>Question:</strong> I ___ (buy) a new book. <br><strong>Solution:</strong> I have bought a new book. (Present Perfect)</li>
+                <li><strong>Question:</strong> They ___ (play) since 2 PM. <br><strong>Solution:</strong> They have been playing since 2 PM. (Present Perfect Continuous)</li>
+                <li><strong>Question:</strong> She ___ (sing) yesterday. <br><strong>Solution:</strong> She sang yesterday. (Simple Past)</li>
+                <li><strong>Question:</strong> He ___ (watch) TV when I entered. <br><strong>Solution:</strong> He was watching TV when I entered. (Past Continuous)</li>
+                <li><strong>Question:</strong> They ___ (start) before the rain. <br><strong>Solution:</strong> They had started before the rain. (Past Perfect)</li>
+                <li><strong>Question:</strong> I ___ (read) for hours before sleeping. <br><strong>Solution:</strong> I had been reading for hours before sleeping. (Past Perfect Continuous)</li>
+                <li><strong>Question:</strong> We ___ (meet) tomorrow. <br><strong>Solution:</strong> We will meet tomorrow. (Simple Future)</li>
+                <li><strong>Question:</strong> She ___ (dance) at the party. <br><strong>Solution:</strong> She will be dancing at the party. (Future Continuous)</li>
+                <li><strong>Question:</strong> He ___ (finish) before dinner. <br><strong>Solution:</strong> He will have finished before dinner. (Future Perfect)</li>
+                <li><strong>Question:</strong> They ___ (work) for days by Friday. <br><strong>Solution:</strong> They will have been working for days by Friday. (Future Perfect Continuous)</li>
+                <li><strong>Question:</strong> The teacher ___ (teach) every day. <br><strong>Solution:</strong> The teacher teaches every day. (Simple Present)</li>
+                <li><strong>Question:</strong> I ___ (listen) to music now. <br><strong>Solution:</strong> I am listening to music now. (Present Continuous)</li>
+                <li><strong>Question:</strong> She ___ (write) a poem. <br><strong>Solution:</strong> She has written a poem. (Present Perfect)</li>
+                <li><strong>Question:</strong> We ___ (practice) since yesterday. <br><strong>Solution:</strong> We have been practicing since yesterday. (Present Perfect Continuous)</li>
+            </ol>
+        </p></div>
+        </div>
+        <footer>
+            <p>Connect with us:
+                <a href="https://www.instagram.com/scie.nceanimator?utm_source=ig_web_button_share_sheet&igsh=MTllNWU1bmtydTJ3MQ==">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/2048px-Instagram_icon.png" alt="Instagram">
+                    Instagram
+                </a>
+                <a href="https://whatsapp.com/channel/0029Vb5vGJp59PwYUO6GIn3G">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/2048px-WhatsApp.svg.png" alt="WhatsApp">
+                    WhatsApp
+                </a>
+                <a href="https://youtube.com/@meme__1004?si=IIrX5mtiv8hwpaTt">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/2560px-YouTube_full-color_icon_%282017%29.svg.png" alt="YouTube">
+                    YouTube
+                </a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
